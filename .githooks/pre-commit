@@ -1,0 +1,23 @@
+#!/bin/sh
+# Check the staged (not on-disk) version of each staged file Prettier formats.
+cd "$(git rev-parse --show-toplevel)/site" || exit 1
+prettier=./node_modules/.bin/prettier
+[ -x "$prettier" ] || { echo 'Prettier not installed: run `npm install` in site/.'; exit 1; }
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+failed=0
+
+git diff --cached --name-only --diff-filter=ACMR --relative -- build.js src content > "$tmp/files"
+while IFS= read -r file; do
+  case $file in *.js | *.md) ;; *) continue ;; esac
+  git show ":./$file" > "$tmp/staged"
+  # --stdin-filepath makes Prettier resolve the config as if formatting $file.
+  "$prettier" --stdin-filepath "$file" < "$tmp/staged" > "$tmp/formatted" &&
+    cmp -s "$tmp/staged" "$tmp/formatted" || { echo "  site/$file"; failed=1; }
+done < "$tmp/files"
+
+if [ "$failed" -ne 0 ]; then
+  echo 'Not formatted: run `npm run format` in site/, then re-stage.'
+  exit 1
+fi

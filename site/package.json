@@ -9,6 +9,24 @@
   },
   "author": "Chris Zhou (dev@chrisrzhou.me)",
   "scripts": {
-    "build": "node ./build.js"
+    "build": "node ./build.js",
+    "format": "prettier --write build.js src content",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "hast-util-to-html": "^9.0.7",
+    "hastscript": "^9.0.3",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-frontmatter": "^2.0.1",
+    "mdast-util-to-hast": "^13.2.2",
+    "micromark-extension-frontmatter": "^2.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all"
   }
 }
