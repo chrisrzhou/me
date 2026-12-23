@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "name": "site",
+  "version": "1.0.0",
+  "homepage": "https://github.com/chrisrzhou/me#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisrzhou/me.git"
+  },
+  "author": "Chris Zhou (dev@chrisrzhou.me)",
+  "scripts": {
+    "build": "node ./build.js"
+  }
+}
