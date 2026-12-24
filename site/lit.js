@@ -28,7 +28,7 @@ const importMap = {
 
 // Map each tag a src/components/*.js file defines (via
 // `customElements.define('tag-name', …)`) to that file.
-export async function loadComponents() {
+export async function loadLitComponents() {
   const components = new Map();
   for (const file of await readdir(componentsDir)) {
     if (!file.endsWith('.js')) continue;
@@ -44,7 +44,7 @@ export async function loadComponents() {
 
 // Lit publishes a minified build at each package root and a development build
 // (readable, with dev-mode warnings) under development/.
-export async function copyComponents(outDir, { dev = false } = {}) {
+export async function copyLitComponents(outDir, { dev = false } = {}) {
   await cp(componentsDir, new URL('./components/', outDir), {
     recursive: true,
   });
@@ -61,7 +61,7 @@ export async function copyComponents(outDir, { dev = false } = {}) {
 
 // Add the import map and the used components' scripts to the page's <head>.
 // Pages that use no component get no JavaScript.
-export function withComponents(tree, components) {
+export function withLitComponents(tree, components) {
   const used = new Set();
   let head;
   walk(tree, (node) => {
