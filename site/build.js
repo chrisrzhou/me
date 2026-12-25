@@ -31,7 +31,7 @@ await rm(buildDir, {
 
 const pages = buildPages([
   { ...(await readMarkdownFile(readmeFile)), slug: 'index' },
-  ...(await loadDocuments(contentDir)),
+  ...(await loadDocuments(contentDir, { routes })),
 ]);
 
 const litComponents = await loadLitComponents();

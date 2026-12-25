@@ -35,7 +35,7 @@ export function documentTree(
   ]);
 }
 
-export async function loadDocuments(contentDir) {
+export async function loadDocuments(contentDir, { routes = [] } = {}) {
   const files = await readdir(contentDir, { recursive: true });
   const contentFiles = files.filter((f) => f.endsWith('.md'));
 
@@ -43,8 +43,13 @@ export async function loadDocuments(contentDir) {
   for (const file of contentFiles) {
     const [parentPath, ...rest] = file.split('/');
     const path = rest.join('/').replace(/\.md$/, '');
+    const dated = Boolean(routes.find((r) => r.path === parentPath)?.dated);
     documents.push(
-      await loadDocument(new URL(file, contentDir), { parentPath, path }),
+      await loadDocument(new URL(file, contentDir), {
+        dated,
+        parentPath,
+        path,
+      }),
     );
   }
   return documents.sort((a, b) =>
@@ -56,13 +61,14 @@ export async function readMarkdownFile(file) {
   return parseMarkdown(await readFile(file, 'utf8'));
 }
 
-async function loadDocument(file, { parentPath, path }) {
+async function loadDocument(file, { dated, parentPath, path }) {
   const { data, tree } = await readMarkdownFile(file);
-  const date = parseDate(data.date, file);
+  const date =
+    dated || data.date !== undefined ? parseDate(data.date, file) : undefined;
   return {
     data: { ...data, date },
     parentPath,
-    slug: `${date}-${slugify(path)}`,
+    slug: dated ? `${date}-${slugify(path)}` : slugify(path),
     tree,
   };
 }
