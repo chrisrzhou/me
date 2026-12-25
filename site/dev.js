@@ -56,7 +56,12 @@ createServer(async (req, res) => {
     }
     res.writeHead(200, type && { 'content-type': type }).end(body);
   } catch {
-    res.writeHead(404).end('Not found');
+    const body = await readFile(join(buildDir, '404.html'), 'utf8').catch(
+      () => 'Not found',
+    );
+    res
+      .writeHead(404, { 'content-type': types['.html'] })
+      .end(body.replace('</body>', `${reloadScript}</body>`));
   }
 }).listen(port, () =>
   console.log(

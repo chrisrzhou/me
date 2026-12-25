@@ -8,6 +8,7 @@ const routes = [
 ];
 
 export function buildPages(documents) {
+  const home = documents.find((d) => d.slug === 'index');
   const routePages = routes.map((route) => ({
     ...route,
     url: `/${route.path}/`,
@@ -22,7 +23,22 @@ export function buildPages(documents) {
   return [
     {
       path: 'index.html',
-      tree: documentTree({ title: 'hi', routes }),
+      tree: documentTree(
+        {
+          title: 'hello',
+          description: "Chris Zhou's space on our web",
+          routes,
+        },
+        home.tree,
+      ),
+    },
+    {
+      path: '404.html', // served by github pages
+      tree: documentTree({
+        title: '404',
+        heading: 'Page not found',
+        routes,
+      }),
     },
     ...routePages.flatMap((routePage) => [
       {

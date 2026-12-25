@@ -6,22 +6,28 @@ import {
   loadLitComponents,
   withLitComponents,
 } from './lit.js';
-import { loadDocuments } from './src/document.js';
+import { loadDocument, loadDocuments } from './src/document.js';
 import { buildPages } from './src/routes.js';
 
 const dev = process.env.NODE_ENV === 'development';
 
 const start = performance.now();
+
+const readmeFile = new URL('../readme.md', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
 const buildDir = new URL('./build/', import.meta.url);
-
-const pages = buildPages(await loadDocuments(contentDir));
-const litComponents = await loadLitComponents();
 
 await rm(buildDir, {
   recursive: true,
   force: true,
 });
+
+const pages = buildPages([
+  await loadDocument(readmeFile, { slug: 'index' }),
+  ...(await loadDocuments(contentDir)),
+]);
+
+const litComponents = await loadLitComponents();
 
 await copyLitComponents(buildDir, { dev });
 

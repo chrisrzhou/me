@@ -19,6 +19,11 @@ export function parseMarkdown(content) {
   };
 }
 
+export async function loadDocument(file, { parentPath = '', slug }) {
+  const { data, tree } = parseMarkdown(await readFile(file, 'utf8'));
+  return { data, parentPath, slug, tree };
+}
+
 export async function loadDocuments(contentDir, type = 'md') {
   const files = await readdir(contentDir, { recursive: true });
   const contentFiles = files.filter((f) => f.endsWith(type));
@@ -29,9 +34,9 @@ export async function loadDocuments(contentDir, type = 'md') {
     switch (type) {
       case 'md':
         const slug = rest.join('/').replace(/\.md$/, '');
-        const content = await readFile(new URL(file, contentDir), 'utf8');
-        const { data, tree } = parseMarkdown(content);
-        documents.push({ data, parentPath, slug, tree });
+        documents.push(
+          await loadDocument(new URL(file, contentDir), { parentPath, slug }),
+        );
         break;
       default:
         break;
