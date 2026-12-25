@@ -6,7 +6,7 @@ import {
   loadLitComponents,
   withLitComponents,
 } from './lit.js';
-import { loadDocument, loadDocuments } from './src/document.js';
+import { loadDocuments, readMarkdownFile } from './src/document.js';
 import { buildPages } from './src/routes.js';
 
 const dev = process.env.NODE_ENV === 'development';
@@ -23,7 +23,7 @@ await rm(buildDir, {
 });
 
 const pages = buildPages([
-  await loadDocument(readmeFile, { slug: 'index' }),
+  { ...(await readMarkdownFile(readmeFile)), slug: 'index' },
   ...(await loadDocuments(contentDir)),
 ]);
 

@@ -26,22 +26,6 @@ const importMap = {
   ),
 };
 
-// Map each tag a src/components/*.js file defines (via
-// `customElements.define('tag-name', …)`) to that file.
-export async function loadLitComponents() {
-  const components = new Map();
-  for (const file of await readdir(componentsDir)) {
-    if (!file.endsWith('.js')) continue;
-    const source = await readFile(new URL(file, componentsDir), 'utf8');
-    for (const [, tag] of source.matchAll(
-      /customElements\.define\(\s*['"]([a-z][\w.-]*-[\w.-]*)['"]/g,
-    )) {
-      components.set(tag, file);
-    }
-  }
-  return components;
-}
-
 // Lit publishes a minified build at each package root and a development build
 // (readable, with dev-mode warnings) under development/.
 export async function copyLitComponents(outDir, { dev = false } = {}) {
@@ -57,6 +41,22 @@ export async function copyLitComponents(outDir, { dev = false } = {}) {
         (dev || !/\/(development|node)$/.test(src)),
     });
   }
+}
+
+// Map each tag a src/components/*.js file defines (via
+// `customElements.define('tag-name', …)`) to that file.
+export async function loadLitComponents() {
+  const components = new Map();
+  for (const file of await readdir(componentsDir)) {
+    if (!file.endsWith('.js')) continue;
+    const source = await readFile(new URL(file, componentsDir), 'utf8');
+    for (const [, tag] of source.matchAll(
+      /customElements\.define\(\s*['"]([a-z][\w.-]*-[\w.-]*)['"]/g,
+    )) {
+      components.set(tag, file);
+    }
+  }
+  return components;
 }
 
 // Add the import map and the used components' scripts to the page's <head>.

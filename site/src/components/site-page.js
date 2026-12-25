@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 
-export class SitePage extends LitElement {
+class SitePage extends LitElement {
   static properties = {
     heading: { type: String },
     routes: { type: Array },

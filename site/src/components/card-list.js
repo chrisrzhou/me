@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 
-export class CardList extends LitElement {
+class CardList extends LitElement {
   static properties = {
     cards: { type: Array },
   };

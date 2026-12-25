@@ -53,7 +53,7 @@ export function buildPages(documents) {
             cards: JSON.stringify(
               routePage.pages.map((p) => ({
                 href: p.url,
-                title: p.data.title ?? p.slug,
+                title: p.data.title,
                 description: p.data.description,
                 date: p.data.date,
               })),
@@ -65,7 +65,7 @@ export function buildPages(documents) {
         path: `${routePage.path}/${p.slug}/index.html`,
         tree: documentTree(
           {
-            title: p.data.title,
+            title: `${routePage.path}/${p.slug}`,
             description: p.data.description,
             routes,
           },
