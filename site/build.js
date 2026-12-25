@@ -94,8 +94,9 @@ function buildPages(documents) {
         path: `${routePage.path}/index.html`,
         tree: documentTree(
           {
-            title: routePage.path,
+            contentType: 'list',
             heading: routePage.title,
+            title: routePage.path,
           },
           h('card-list', {
             cards: JSON.stringify(
@@ -113,6 +114,7 @@ function buildPages(documents) {
         path: `${routePage.path}/${p.slug}/index.html`,
         tree: documentTree(
           {
+            contentType: 'content',
             title: `${routePage.path}/${p.slug}`,
             description: p.data.description,
           },

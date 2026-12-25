@@ -1,14 +1,38 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { base } from './styles.js';
+import { styleMap } from 'lit/directives/style-map.js';
+import { base, paper } from './styles.js';
 
 class CardList extends LitElement {
   static properties = {
     cards: { type: Array },
+    columns: { type: Number },
   };
 
   static styles = [
     base,
     css`
+      ol {
+        display: grid;
+        gap: var(--spacing-s);
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(
+            max(
+              11rem,
+              (100% - (var(--columns) - 1) * var(--spacing-s)) / var(--columns)
+            ),
+            1fr
+          )
+        );
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+          ${paper}
+        }
+      }
+
       time {
         color: var(--color-text-light);
         font-size: var(--font-size-s);
@@ -19,6 +43,7 @@ class CardList extends LitElement {
   constructor() {
     super();
     this.cards = [];
+    this.columns = 3;
   }
 
   render() {
@@ -27,7 +52,7 @@ class CardList extends LitElement {
     }
 
     return html`
-      <ol>
+      <ol style=${styleMap({ '--columns': this.columns })}>
         ${this.cards.map(
           ({ description, date, href, title }) => html`
             <li>
@@ -35,7 +60,7 @@ class CardList extends LitElement {
               <p>${description}</p>
               ${
                 date
-                  ? html`<div><time datetime=${date}>${date}</time></div>`
+                  ? html`<p><time datetime=${date}>${date}</time></p>`
                   : nothing
               }
             </li>

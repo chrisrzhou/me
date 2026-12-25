@@ -23,12 +23,22 @@ const types = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
 };
+// The EventSource holds one of the browser's 6 connections per host open for
+// as long as the page lives, including while it sits in the back/forward
+// cache. Close it when the page is hidden so navigating around never runs the
+// browser out of connections (new page loads would hang), and reopen it when
+// the page is shown again (pageshow also fires on the first load).
 const reloadScript = `<script>
   let id;
-  new EventSource('/__reload').onmessage = (event) => {
-    if (id && id !== event.data) location.reload();
-    id = event.data;
-  };
+  let source;
+  addEventListener('pageshow', () => {
+    source = new EventSource('/__reload');
+    source.onmessage = (event) => {
+      if (id && id !== event.data) location.reload();
+      id = event.data;
+    };
+  });
+  addEventListener('pagehide', () => source?.close());
 </script>`;
 
 createServer(async (req, res) => {

@@ -1,7 +1,9 @@
+export const home = { emoji: '👋', title: '@chrisrzhou' };
+
 export const routes = [
-  { path: 'folio', title: 'Folio' },
-  { path: 'journal', title: 'Journal' },
-  { path: 'influences', title: 'Influences' },
+  { emoji: '🎨', path: 'folio', title: 'Folio' },
+  { emoji: '✍️', path: 'journal', title: 'Journal' },
+  { emoji: '🌱', path: 'influences', title: 'Influences' },
 ];
 
 export function resolveAriaCurrent(href, pathname = location.pathname) {

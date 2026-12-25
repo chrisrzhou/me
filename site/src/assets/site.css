@@ -1,6 +1,8 @@
-/* light-dark(<light>, <dark>) follows the visitor's system theme. */
 :root {
   color-scheme: light dark;
+  --border-radius-s: 2px;
+  --border-radius-m: 6px;
+  --border-width-l: 0.25rem;
   --color-background: light-dark(#fdfdfc, #161616);
   --color-background-secondary: color-mix(
     in srgb,
@@ -13,19 +15,37 @@
   --font-size-s: 0.875rem;
   --font-size-m: 1.0625rem;
   --font-size-l: 1.5rem;
-  --border-radius-s: 2px;
-  --border-radius-m: 6px;
-  --border: 1px solid currentColor;
+  --grid-line-major: color-mix(in srgb, currentColor 3.5%, transparent);
+  --grid-line-minor: color-mix(in srgb, currentColor 1.5%, transparent);
+  --grid-size-major: 2.5rem;
+  --grid-size-minor: 0.5rem;
+  --pattern-stripes: repeating-linear-gradient(
+    -45deg,
+    currentColor 0 2px,
+    transparent 0 5px
+  );
+  --shadow-offset: 0.5em;
   --spacing-s: 1rem;
+  --spacing-m: 1.5em;
 }
 
 body {
-  background: var(--color-background);
+  background:
+    linear-gradient(var(--grid-line-major) 1px, transparent 1px) 0 0 /
+      var(--grid-size-major) var(--grid-size-major),
+    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px) 0 0 /
+      var(--grid-size-major) var(--grid-size-major),
+    linear-gradient(var(--grid-line-minor) 1px, transparent 1px) 0 0 /
+      var(--grid-size-minor) var(--grid-size-minor),
+    linear-gradient(90deg, var(--grid-line-minor) 1px, transparent 1px) 0 0 /
+      var(--grid-size-minor) var(--grid-size-minor),
+    var(--color-background);
   color: var(--color-text-body);
   font:
     var(--font-size-m)/1.65 system-ui,
     sans-serif;
-  max-width: 40rem;
+  margin: 0 auto;
+  max-width: 50rem;
   padding: var(--spacing-s);
 }
 
@@ -47,7 +67,12 @@ a {
 }
 
 pre {
-  background: var(--color-background-secondary);
+  background:
+    linear-gradient(
+      var(--color-background-secondary),
+      var(--color-background-secondary)
+    ),
+    var(--color-background);
   border-radius: var(--border-radius-m);
   overflow-x: auto;
   padding: var(--spacing-s);
