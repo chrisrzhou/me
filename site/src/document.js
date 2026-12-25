@@ -7,10 +7,7 @@ import { frontmatter } from 'micromark-extension-frontmatter';
 import { parse as parseYaml } from 'yaml';
 import { h } from 'hastscript';
 
-export function documentTree(
-  { description, heading, routes, title },
-  ...children
-) {
+export function documentTree({ description, heading, title }, ...children) {
   return h(null, [
     { type: 'doctype' },
     h('html', { lang: 'en' }, [
@@ -27,17 +24,7 @@ export function documentTree(
         }),
         h('link', { rel: 'stylesheet', href: '/assets/site.css' }),
       ]),
-      h(
-        'body',
-        h(
-          'site-page',
-          {
-            heading,
-            routes: JSON.stringify(routes),
-          },
-          children,
-        ),
-      ),
+      h('body', h('site-page', { heading }, children)),
     ]),
   ]);
 }

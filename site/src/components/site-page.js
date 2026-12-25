@@ -1,15 +1,10 @@
 import { LitElement, html, nothing } from 'lit';
+import { routes } from '../routes.js';
 
 class SitePage extends LitElement {
   static properties = {
     heading: { type: String },
-    routes: { type: Array },
   };
-
-  constructor() {
-    super();
-    this.routes = [];
-  }
 
   render() {
     return html`
@@ -17,7 +12,7 @@ class SitePage extends LitElement {
         <nav>
           <a href="/">@chrisrzhou</a>
           <ol>
-            ${this.routes.map(
+            ${routes.map(
               (route) =>
                 html`<li>
                   <a href="/${route.path}/">${route.title}</a>
