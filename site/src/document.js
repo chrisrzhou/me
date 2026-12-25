@@ -25,6 +25,7 @@ export function documentTree(
           name: 'description',
           content: description,
         }),
+        h('link', { rel: 'stylesheet', href: '/assets/site.css' }),
       ]),
       h(
         'body',

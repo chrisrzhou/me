@@ -1,0 +1,38 @@
+/* light-dark(<light>, <dark>) follows the visitor's system theme. */
+:root {
+  color-scheme: light dark;
+  --color-background: light-dark(#fdfdfc, #161616);
+  --color-background-secondary: color-mix(
+    in srgb,
+    currentColor 6%,
+    transparent
+  );
+  --color-link: light-dark(#0969da, #4493f8);
+  --color-text-body: light-dark(#1f2328, #e6e6e3);
+  --color-text-hint: light-dark(#6b7280, #9ca3af);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-body);
+  font:
+    1.0625rem/1.65 system-ui,
+    sans-serif;
+  max-width: 40rem;
+  padding: 1rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+pre {
+  background: var(--color-background-secondary);
+  border-radius: 6px;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+img {
+  max-width: 100%;
+}
