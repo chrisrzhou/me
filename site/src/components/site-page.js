@@ -1,10 +1,13 @@
 import { LitElement, html, nothing } from 'lit';
 import { routes } from '../routes.js';
+import { base } from './styles.js';
 
 class SitePage extends LitElement {
   static properties = {
     heading: { type: String },
   };
+
+  static styles = [base];
 
   render() {
     return html`

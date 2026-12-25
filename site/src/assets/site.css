@@ -10,6 +10,7 @@
   --color-link: light-dark(#0969da, #4493f8);
   --color-text-body: light-dark(#1f2328, #e6e6e3);
   --color-text-hint: light-dark(#6b7280, #9ca3af);
+  --font-size-small: 0.875rem;
 }
 
 body {

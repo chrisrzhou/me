@@ -1,9 +1,20 @@
-import { LitElement, html, nothing } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
+import { base } from './styles.js';
 
 class CardList extends LitElement {
   static properties = {
     cards: { type: Array },
   };
+
+  static styles = [
+    base,
+    css`
+      time {
+        color: var(--color-text-hint);
+        font-size: var(--font-size-small);
+      }
+    `,
+  ];
 
   constructor() {
     super();
