@@ -10,8 +10,8 @@ class CardList extends LitElement {
     base,
     css`
       time {
-        color: var(--color-text-hint);
-        font-size: var(--font-size-small);
+        color: var(--color-text-light);
+        font-size: var(--font-size-s);
       }
     `,
   ];

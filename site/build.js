@@ -81,10 +81,13 @@ function buildPages(documents) {
     },
     {
       path: '404.html', // served by github pages
-      tree: documentTree({
-        title: '404',
-        heading: 'Page not found',
-      }),
+      tree: documentTree(
+        {
+          title: '404',
+          heading: 'Page not found',
+        },
+        h('p', h('a', { href: '/' }, 'Go back home')),
+      ),
     },
     ...routePages.flatMap((routePage) => [
       {

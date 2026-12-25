@@ -7,31 +7,50 @@
     currentColor 6%,
     transparent
   );
-  --color-link: light-dark(#0969da, #4493f8);
+  --color-link: var(--color-text-light);
   --color-text-body: light-dark(#1f2328, #e6e6e3);
-  --color-text-hint: light-dark(#6b7280, #9ca3af);
-  --font-size-small: 0.875rem;
+  --color-text-light: light-dark(#6b7280, #9ca3af);
+  --font-size-s: 0.875rem;
+  --font-size-m: 1.0625rem;
+  --font-size-l: 1.5rem;
+  --border-radius-s: 2px;
+  --border-radius-m: 6px;
+  --border: 1px solid currentColor;
+  --spacing-s: 1rem;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-text-body);
   font:
-    1.0625rem/1.65 system-ui,
+    var(--font-size-m)/1.65 system-ui,
     sans-serif;
   max-width: 40rem;
-  padding: 1rem;
+  padding: var(--spacing-s);
 }
 
+/* Keep in sync with src/components/styles.js */
 a {
   color: var(--color-link);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current] {
+    background: var(--color-link);
+    border-radius: var(--border-radius-s);
+    box-decoration-break: clone;
+    color: var(--color-background);
+    text-decoration-color: transparent;
+  }
 }
 
 pre {
   background: var(--color-background-secondary);
-  border-radius: 6px;
+  border-radius: var(--border-radius-m);
   overflow-x: auto;
-  padding: 1rem;
+  padding: var(--spacing-s);
 }
 
 img {
