@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { home, resolveAriaCurrent, routes } from '../routes.js';
+import { home, navRoutes, resolveAriaCurrent } from '../routes.js';
 import { base, hoverEmoji, paper } from './styles.js';
 
 class SitePage extends LitElement {
@@ -58,7 +58,7 @@ class SitePage extends LitElement {
             >${home.title}</a
           >
           <ul>
-            ${routes.map(
+            ${navRoutes.map(
               (route) =>
                 html`<li>
                   <a

@@ -25,21 +25,23 @@ export const base = css`
 `;
 
 export const hoverEmoji = css`
-  a[data-emoji]:is(:focus-visible, [aria-current])::after {
-    animation: wiggle 2s ease-in-out infinite;
+  a[data-emoji]::after {
     content: attr(data-emoji) / '';
     display: inline-block;
     margin-left: 0.25em;
+    opacity: 0;
     transform-origin: 70% 70%;
+  }
+
+  a[data-emoji]:is(:focus-visible, [aria-current])::after {
+    animation: wiggle 2s ease-in-out infinite;
+    opacity: 1;
   }
 
   @media (hover: hover) and (pointer: fine) {
     a[data-emoji]:hover::after {
       animation: wiggle 2s ease-in-out infinite;
-      content: attr(data-emoji) / '';
-      display: inline-block;
-      margin-left: 0.25em;
-      transform-origin: 70% 70%;
+      opacity: 1;
     }
   }
 
