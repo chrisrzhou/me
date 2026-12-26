@@ -10,3 +10,8 @@ This [site](./site) is built minimally by processing various [content](./site/co
 This site is intentionally *handcrafted* (aside from files marked explicitly with `"This file is agent-generated"`), exercising the traditional principles of craftsmanship:
 
 > A craftsman masters his craft through an understanding of his tools and craft.  The craft further defines the craftsman.  The craft and the craftsman is eventually an inseparable identity.
+
+## TODOs
+- [ ] Codeblock syntax highlighting
+- [ ] `site-toc` (Notion-like)
+- [ ] Add and organize `folio/(art + poems + quotes)`
