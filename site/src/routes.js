@@ -9,6 +9,7 @@ export const routes = [
     title: 'Folio',
   },
   {
+    contentType: 'writing',
     dated: true,
     emoji: '✍️',
     nav: true,
@@ -34,7 +35,11 @@ export const routes = [
 export const navRoutes = routes.filter((route) => route.nav);
 
 export function resolveAriaCurrent(href, pathname = location.pathname) {
-  if (pathname === href) return 'page';
-  if (href !== '/' && pathname.startsWith(href)) return 'true';
+  if (pathname === href) {
+    return 'page';
+  }
+  if (href !== '/' && pathname.startsWith(href)) {
+    return 'true';
+  }
   return undefined;
 }

@@ -7,11 +7,9 @@ import {
   loadLitComponents,
   withLitComponents,
 } from './lit.js';
-import {
-  documentTree,
-  loadDocuments,
-  readMarkdownFile,
-} from './src/document.js';
+import { processMedia } from './process/media.js';
+import { processReadings } from './process/readings.js';
+import { documentTree, loadDocument, loadDocuments } from './src/document.js';
 import { routes } from './src/routes.js';
 
 const dev = process.env.NODE_ENV === 'development';
@@ -21,27 +19,40 @@ const start = performance.now();
 const assetsDir = new URL('./src/assets/', import.meta.url);
 const routesFile = new URL('./src/routes.js', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
-const readmeFile = new URL('./readme.md', contentDir);
 const buildDir = new URL('./build/', import.meta.url);
+
+const litComponents = await loadLitComponents();
 
 await rm(buildDir, {
   recursive: true,
   force: true,
 });
 
-const pages = buildPages([
-  { ...(await readMarkdownFile(readmeFile)), slug: 'index' },
-  ...(await loadDocuments(contentDir, { routes })),
-]);
+const documents = {
+  home: await loadDocument(resolveContent('readme.md')),
+  folio: await loadDocuments(resolveContent('folio/')),
+  journal: await loadDocuments(resolveContent('journal/')),
+  influences: [
+    await loadDocument(resolveContent('influences/media.md')).then(
+      async (media) => ({
+        ...media,
+        tree: await processMedia(media.tree),
+      }),
+    ),
+    await loadDocument(resolveContent('influences/people.md')),
+    await loadDocument(resolveContent('influences/projects.md')),
+    await loadDocument(resolveContent('influences/quotes.md')),
+    await loadDocument(resolveContent('influences/readings.md')).then(
+      async (readings) => ({
+        ...readings,
+        tree: await processReadings(readings.tree),
+      }),
+    ),
+  ],
+  resume: [],
+};
 
-const litComponents = await loadLitComponents();
-
-await copyLitComponents(buildDir, { dev });
-
-await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
-
-// site-page.js imports `../routes.js`, i.e. /routes.js.
-await cp(routesFile, new URL('./routes.js', buildDir));
+const pages = buildPages(documents);
 
 for (const { path, tree } of pages) {
   const file = new URL(path, buildDir);
@@ -50,22 +61,29 @@ for (const { path, tree } of pages) {
   console.log(`  ${styleText('dim', 'build/')}${styleText('cyan', path)}`);
 }
 
+await copyLitComponents(buildDir, { dev });
+await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
+await cp(routesFile, new URL('./routes.js', buildDir));
+
 const ms = Math.round(performance.now() - start);
 console.log(
   `${styleText('green', '✓')} Built ${styleText('bold', String(pages.length))} pages ${styleText('dim', `(${ms}ms)`)}`,
 );
 
+function resolveContent(path) {
+  return new URL(path, contentDir);
+}
+
 function buildPages(documents) {
-  const home = documents.find((d) => d.slug === 'index');
   const routePages = routes.map((route) => ({
     ...route,
     url: `/${route.path}/`,
-    pages: documents
-      .filter((page) => page.parentPath === route.path)
-      .map((page) => ({
-        ...page,
-        url: `/${route.path}/${page.slug}/`,
-      })),
+    pages: documents[route.path].map((page) => {
+      const slug = route.dated
+        ? `${datedPrefix(page)}-${page.slug}`
+        : page.slug;
+      return { ...page, slug, url: `/${route.path}/${slug}/` };
+    }),
   }));
 
   return [
@@ -76,11 +94,11 @@ function buildPages(documents) {
           title: 'hello',
           description: "Chris Zhou's space on our web",
         },
-        home.tree,
+        documents.home.tree,
       ),
     },
     {
-      path: '404.html', // served by github pages
+      path: '404.html',
       tree: documentTree(
         {
           title: '404',
@@ -115,7 +133,7 @@ function buildPages(documents) {
         path: `${routePage.path}/${p.slug}/index.html`,
         tree: documentTree(
           {
-            contentType: 'content',
+            contentType: p.data.contentType ?? routePage.contentType,
             title: `${routePage.path}/${p.slug}`,
             description: p.data.description,
           },
@@ -124,4 +142,13 @@ function buildPages(documents) {
       })),
     ]),
   ];
+}
+
+function datedPrefix(page) {
+  if (page.data.date === undefined) {
+    throw new Error('Content must contain valid `frontmatter.date`.', {
+      cause: `${page.file}: date is undefined`,
+    });
+  }
+  return page.data.date;
 }
