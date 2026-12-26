@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
-import { base, paper } from './styles.js';
+import { base, hoverEmoji, paper } from './styles.js';
 
 class CardList extends LitElement {
   static properties = {
@@ -10,6 +11,7 @@ class CardList extends LitElement {
 
   static styles = [
     base,
+    hoverEmoji,
     css`
       ol {
         display: grid;
@@ -54,9 +56,17 @@ class CardList extends LitElement {
     return html`
       <ol style=${styleMap({ '--columns': this.columns })}>
         ${this.cards.map(
-          ({ description, date, href, title }) => html`
+          ({ description, date, emoji, href, title }) => html`
             <li>
-              <h3>${href ? html`<a href=${href}>${title}</a>` : title}</h3>
+              <h3>
+                ${
+                  href
+                    ? html`<a href=${href} data-emoji=${ifDefined(emoji)}
+                        >${title}</a
+                      >`
+                    : title
+                }
+              </h3>
               <p>${description}</p>
               ${
                 date

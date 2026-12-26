@@ -1,5 +1,6 @@
 ---
 title: Writing again
+emoji: 🖋️
 description: Writing again
 tags:
   - joy

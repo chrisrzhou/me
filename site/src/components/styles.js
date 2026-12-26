@@ -24,6 +24,51 @@ export const base = css`
   }
 `;
 
+export const hoverEmoji = css`
+  a[data-emoji]:is(:focus-visible, [aria-current])::after {
+    animation: wiggle 2s ease-in-out infinite;
+    content: attr(data-emoji) / '';
+    display: inline-block;
+    margin-left: 0.25em;
+    transform-origin: 70% 70%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a[data-emoji]:hover::after {
+      animation: wiggle 2s ease-in-out infinite;
+      content: attr(data-emoji) / '';
+      display: inline-block;
+      margin-left: 0.25em;
+      transform-origin: 70% 70%;
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    10%,
+    30% {
+      rotate: 14deg;
+    }
+    20%,
+    40% {
+      rotate: -8deg;
+    }
+    50% {
+      rotate: 10deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a[data-emoji]::after {
+      animation: none !important;
+    }
+  }
+`;
+
 export const paper = css`
   background: var(--color-background);
   border: var(--border-width-l) solid;

@@ -101,6 +101,7 @@ function buildPages(documents) {
           h('card-list', {
             cards: JSON.stringify(
               routePage.pages.map((p) => ({
+                emoji: p.data.emoji ?? routePage.emoji,
                 href: p.url,
                 title: p.data.title,
                 description: p.data.description,

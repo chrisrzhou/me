@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { home, resolveAriaCurrent, routes } from '../routes.js';
-import { base, paper } from './styles.js';
+import { base, hoverEmoji, paper } from './styles.js';
 
 class SitePage extends LitElement {
   static properties = {
@@ -11,6 +11,7 @@ class SitePage extends LitElement {
 
   static styles = [
     base,
+    hoverEmoji,
     css`
       nav {
         display: flex;
@@ -25,14 +26,6 @@ class SitePage extends LitElement {
           white-space: nowrap;
         }
 
-        a[data-emoji]:is(:hover, :focus-visible, [aria-current])::after {
-          animation: wiggle 2s ease-in-out infinite;
-          content: attr(data-emoji) / '';
-          display: inline-block;
-          margin-left: 0.25em;
-          transform-origin: 70% 70%;
-        }
-
         ul {
           display: flex;
           gap: var(--spacing-s);
@@ -45,31 +38,6 @@ class SitePage extends LitElement {
       :host([content-type='content']) main {
         margin-top: var(--spacing-m);
         ${paper}
-      }
-
-      @keyframes wiggle {
-        0%,
-        60%,
-        100% {
-          rotate: 0deg;
-        }
-        10%,
-        30% {
-          rotate: 14deg;
-        }
-        20%,
-        40% {
-          rotate: -8deg;
-        }
-        50% {
-          rotate: 10deg;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        nav a::after {
-          animation: none !important;
-        }
       }
     `,
   ];
