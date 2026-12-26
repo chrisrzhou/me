@@ -37,7 +37,9 @@ export function documentTree(
 
 export async function loadDocuments(contentDir, { routes = [] } = {}) {
   const files = await readdir(contentDir, { recursive: true });
-  const contentFiles = files.filter((f) => f.endsWith('.md'));
+  const contentFiles = files.filter(
+    (f) => f.endsWith('.md') && f.includes('/'),
+  );
 
   const documents = [];
   for (const file of contentFiles) {

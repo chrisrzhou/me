@@ -18,10 +18,10 @@ const dev = process.env.NODE_ENV === 'development';
 
 const start = performance.now();
 
-const readmeFile = new URL('../readme.md', import.meta.url);
 const assetsDir = new URL('./src/assets/', import.meta.url);
 const routesFile = new URL('./src/routes.js', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
+const readmeFile = new URL('./readme.md', contentDir);
 const buildDir = new URL('./build/', import.meta.url);
 
 await rm(buildDir, {

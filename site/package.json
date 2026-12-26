@@ -10,7 +10,7 @@
   "author": "Chris Zhou (dev@chrisrzhou.me)",
   "scripts": {
     "build": "node ./build.js",
-    "start": "node --watch-path=src --watch-path=content --watch-path=../readme.md ./dev.js",
+    "start": "node --watch-path=src --watch-path=content ./dev.js",
     "format": "prettier --write .",
     "prepare": "git config core.hooksPath .githooks"
   },
