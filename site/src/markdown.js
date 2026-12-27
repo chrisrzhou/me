@@ -5,7 +5,7 @@ import { toHast } from 'mdast-util-to-hast';
 import { frontmatter } from 'micromark-extension-frontmatter';
 import { parse as parseYaml } from 'yaml';
 
-export function parseMarkdown(content, { stripH1 = true } = {}) {
+export const parseMarkdown = (content, { stripH1 = true } = {}) => {
   const mdast = fromMarkdown(content, {
     extensions: [frontmatter(['yaml'])],
     mdastExtensions: [frontmatterFromMarkdown(['yaml'])],
@@ -28,4 +28,4 @@ export function parseMarkdown(content, { stripH1 = true } = {}) {
     data,
     tree,
   };
-}
+};

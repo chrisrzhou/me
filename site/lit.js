@@ -25,7 +25,7 @@ const importMap = {
   ),
 };
 
-export async function copyLitComponents(outDir, { dev = false } = {}) {
+export const copyLitComponents = async (outDir, { dev = false } = {}) => {
   await cp(componentsDir, new URL('./components/', outDir), {
     recursive: true,
   });
@@ -40,9 +40,9 @@ export async function copyLitComponents(outDir, { dev = false } = {}) {
         (dev || !/\/(development|node)$/.test(src)),
     });
   }
-}
+};
 
-export async function loadLitComponents() {
+export const loadLitComponents = async () => {
   const components = new Map();
   for (const file of await readdir(componentsDir)) {
     if (!file.endsWith('.js')) {
@@ -56,9 +56,9 @@ export async function loadLitComponents() {
     }
   }
   return components;
-}
+};
 
-export function withLitComponents(tree, components) {
+export const withLitComponents = (tree, components) => {
   const used = new Set();
   let head;
   walk(tree, (node) => {
@@ -80,11 +80,11 @@ export function withLitComponents(tree, components) {
     ),
   );
   return tree;
-}
+};
 
-function walk(node, visit) {
+const walk = (node, visit) => {
   visit(node);
   for (const child of node.children ?? []) {
     walk(child, visit);
   }
-}
+};

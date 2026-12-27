@@ -71,7 +71,7 @@ const toCard = (fetchImage) => async (item) => {
   };
 };
 
-function toRating(rating = '') {
+const toRating = (rating = '') => {
   const ratingScale = 5;
 
   const marks = [...rating].slice(0, ratingScale);
@@ -85,4 +85,4 @@ function toRating(rating = '') {
     text,
     title: rating ? `${score}/${ratingScale} stars` : 'Not rated',
   };
-}
+};

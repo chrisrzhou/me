@@ -29,7 +29,7 @@ export const routes = [
   },
 ];
 
-export function resolveAriaCurrent(href, pathname = location.pathname) {
+export const resolveAriaCurrent = (href, pathname = location.pathname) => {
   if (pathname === href) {
     return 'page';
   }
@@ -37,4 +37,4 @@ export function resolveAriaCurrent(href, pathname = location.pathname) {
     return 'true';
   }
   return undefined;
-}
+};

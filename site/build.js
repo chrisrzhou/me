@@ -22,61 +22,20 @@ const stylesDir = new URL('./src/styles/', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
 const buildDir = new URL('./build/', import.meta.url);
 
-const litComponents = await loadLitComponents();
+const resolveContent = (path) => new URL(path, contentDir);
 
-await rm(buildDir, {
-  recursive: true,
-  force: true,
-});
+const datedPrefix = (page) => {
+  if (page.data.date === undefined) {
+    throw new Error('Content must contain valid `frontmatter.date`.', {
+      cause: `${page.file}: date is undefined`,
+    });
+  }
 
-const documents = {
-  home: await loadDocument(resolveContent('readme.md')),
-  folio: await loadDocuments(resolveContent('folio/')),
-  journal: await loadDocuments(resolveContent('journal/')),
-  influences: [
-    await loadDocument(resolveContent('influences/media.md')).then(
-      async (media) => ({
-        ...media,
-        tree: await processMedia(media.tree),
-      }),
-    ),
-    await loadDocument(resolveContent('influences/people.md')),
-    await loadDocument(resolveContent('influences/projects.md')),
-    await loadDocument(resolveContent('influences/quotes.md')),
-    await loadDocument(resolveContent('influences/readings.md')).then(
-      async (readings) => ({
-        ...readings,
-        tree: await processReadings(readings.tree),
-      }),
-    ),
-  ],
+  return page.data.date;
 };
 
-const pages = buildPages(documents);
-
-for (const { path, tree } of pages) {
-  const file = new URL(path, buildDir);
-  await mkdir(new URL('./', file), { recursive: true });
-  await writeFile(file, toHtml(withLitComponents(tree, litComponents)) + '\n');
-  console.log(`  ${styleText('dim', 'build/')}${styleText('cyan', path)}`);
-}
-
-await copyLitComponents(buildDir, { dev });
-await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
-await cp(stylesDir, new URL('./styles/', buildDir), { recursive: true });
-await cp(routesFile, new URL('./routes.js', buildDir));
-
-const ms = Math.round(performance.now() - start);
-console.log(
-  `${styleText('green', '✓')} Built ${styleText('bold', String(pages.length))} pages ${styleText('dim', `(${ms}ms)`)}`,
-);
-
-function resolveContent(path) {
-  return new URL(path, contentDir);
-}
-
-function buildPages(documents) {
-  const [homeRoute, ...collectionRoutes] = routes;
+const buildPages = (documents) => {
+  const [, ...collectionRoutes] = routes;
   const routePages = collectionRoutes.map((route) => ({
     ...route,
     url: `/${route.path}/`,
@@ -145,14 +104,53 @@ function buildPages(documents) {
       })),
     ]),
   ];
+};
+
+const litComponents = await loadLitComponents();
+
+await rm(buildDir, {
+  recursive: true,
+  force: true,
+});
+
+const documents = {
+  home: await loadDocument(resolveContent('readme.md')),
+  folio: await loadDocuments(resolveContent('folio/')),
+  journal: await loadDocuments(resolveContent('journal/')),
+  influences: [
+    await loadDocument(resolveContent('influences/media.md')).then(
+      async (media) => ({
+        ...media,
+        tree: await processMedia(media.tree),
+      }),
+    ),
+    await loadDocument(resolveContent('influences/people.md')),
+    await loadDocument(resolveContent('influences/projects.md')),
+    await loadDocument(resolveContent('influences/quotes.md')),
+    await loadDocument(resolveContent('influences/readings.md')).then(
+      async (readings) => ({
+        ...readings,
+        tree: await processReadings(readings.tree),
+      }),
+    ),
+  ],
+};
+
+const pages = buildPages(documents);
+
+for (const { path, tree } of pages) {
+  const file = new URL(path, buildDir);
+  await mkdir(new URL('./', file), { recursive: true });
+  await writeFile(file, toHtml(withLitComponents(tree, litComponents)) + '\n');
+  console.log(`  ${styleText('dim', 'build/')}${styleText('cyan', path)}`);
 }
 
-function datedPrefix(page) {
-  if (page.data.date === undefined) {
-    throw new Error('Content must contain valid `frontmatter.date`.', {
-      cause: `${page.file}: date is undefined`,
-    });
-  }
+await copyLitComponents(buildDir, { dev });
+await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
+await cp(stylesDir, new URL('./styles/', buildDir), { recursive: true });
+await cp(routesFile, new URL('./routes.js', buildDir));
 
-  return page.data.date;
-}
+const ms = Math.round(performance.now() - start);
+console.log(
+  `${styleText('green', '✓')} Built ${styleText('bold', String(pages.length))} pages ${styleText('dim', `(${ms}ms)`)}`,
+);

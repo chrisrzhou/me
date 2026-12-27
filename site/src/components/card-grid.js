@@ -43,57 +43,51 @@ class CardGrid extends LitElement {
   }
 }
 
-function renderDefaultCard(card) {
-  return html`
-    ${renderCardHeading(card)}
-    ${card.description ? html`<p>${card.description}</p>` : nothing}
+const renderDefaultCard = (card) => html`
+  ${renderCardHeading(card)}
+  ${card.description ? html`<p>${card.description}</p>` : nothing}
+  ${
+    card.date
+      ? html`<p><time datetime=${card.date}>${card.date}</time></p>`
+      : nothing
+  }
+`;
+
+const renderReviewCard = (card) => html`
+  <div class="card-frame">
     ${
-      card.date
-        ? html`<p><time datetime=${card.date}>${card.date}</time></p>`
-        : nothing
+      card.image
+        ? html`<img
+            alt=""
+            class="card-thumbnail"
+            loading="lazy"
+            src=${card.image}
+          />`
+        : html`<div class="card-thumbnail"></div>`
     }
-  `;
-}
-
-function renderReviewCard(card) {
-  return html`
-    <div class="card-frame">
-      ${
-        card.image
-          ? html`<img
-              alt=""
-              class="card-thumbnail"
-              loading="lazy"
-              src=${card.image}
-            />`
-          : html`<div class="card-thumbnail"></div>`
-      }
-      <div class="card-caption">
-        ${renderCardHeading(card)}${renderCardMeta(card)}
-      </div>
+    <div class="card-caption">
+      ${renderCardHeading(card)}${renderCardMeta(card)}
     </div>
-  `;
-}
+  </div>
+`;
 
-function renderCardHeading({ emoji, href, target, title }) {
-  return html`
-    <h3 class="card-title">
-      ${
-        href
-          ? html`<a
-              href=${href}
-              target=${ifDefined(target)}
-              rel=${ifDefined(target ? 'noopener' : undefined)}
-              data-emoji=${ifDefined(emoji)}
-              >${title}</a
-            >`
-          : title
-      }
-    </h3>
-  `;
-}
+const renderCardHeading = ({ emoji, href, target, title }) => html`
+  <h3 class="card-title">
+    ${
+      href
+        ? html`<a
+            href=${href}
+            target=${ifDefined(target)}
+            rel=${ifDefined(target ? 'noopener' : undefined)}
+            data-emoji=${ifDefined(emoji)}
+            >${title}</a
+          >`
+        : title
+    }
+  </h3>
+`;
 
-function renderCardMeta({ hint, info }) {
+const renderCardMeta = ({ hint, info }) => {
   if (!hint && !info) {
     return nothing;
   }
@@ -113,6 +107,6 @@ function renderCardMeta({ hint, info }) {
       }
     </div>
   `;
-}
+};
 
 customElements.define('card-grid', CardGrid);

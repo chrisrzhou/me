@@ -3,11 +3,11 @@ import { fileURLToPath } from 'node:url';
 import { h } from 'hastscript';
 import { parseMarkdown } from './markdown.js';
 
-export function documentTree(
+export const documentTree = (
   { description, heading, title, mode },
   ...children
-) {
-  return h(null, [
+) =>
+  h(null, [
     { type: 'doctype' },
     h('html', { lang: 'en' }, [
       h('head', [
@@ -39,9 +39,8 @@ export function documentTree(
       h('body', h('site-page', { mode, heading }, children)),
     ]),
   ]);
-}
 
-export async function loadDocuments(dir, options) {
+export const loadDocuments = async (dir, options) => {
   const files = await readdir(dir, { recursive: true }).catch((error) => {
     if (error.code === 'ENOENT') {
       return [];
@@ -60,9 +59,9 @@ export async function loadDocuments(dir, options) {
   return documents.sort((a, b) =>
     (b.data.date ?? '').localeCompare(a.data.date ?? ''),
   );
-}
+};
 
-export async function loadDocument(file, { path, stripH1 = true } = {}) {
+export const loadDocument = async (file, { path, stripH1 = true } = {}) => {
   const { data, tree } = parseMarkdown(await readFile(file, 'utf8'), {
     stripH1,
   });
@@ -76,9 +75,9 @@ export async function loadDocument(file, { path, stripH1 = true } = {}) {
     ),
     tree,
   };
-}
+};
 
-function parseDate(date, file) {
+const parseDate = (date, file) => {
   if (new Date(date).toJSON()?.slice(0, 10) !== String(date)) {
     throw new Error('Content must contain valid `frontmatter.date`.', {
       cause: `${fileURLToPath(file)}: date is ${JSON.stringify(date)}`,
@@ -86,8 +85,6 @@ function parseDate(date, file) {
   }
 
   return date;
-}
+};
 
-function slugify(path) {
-  return path.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-}
+const slugify = (path) => path.toLowerCase().replace(/[^a-z0-9]+/g, '-');
