@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  isolation: isolate;
+}
+
+body {
+  background: var(--background-grid);
+  background-attachment: fixed;
+  color: var(--color-text-body);
+  font-family: var(--font-family);
+  font-size: var(--font-size-m);
+  font-size-adjust: from-font;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-body);
+  margin: 0 auto;
+  max-width: var(--width-page);
+  padding: var(--spacing-s);
+}
+
+a {
+  color: var(--color-text-light);
+  font-weight: var(--font-weight-bold);
+  text-decoration-color: var(--color-text-decoration);
+  transition: all var(--transition-timing);
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current] {
+    background: var(--color-background-inverse);
+    border-radius: var(--border-radius-s);
+    box-decoration-break: clone;
+    color: var(--color-background);
+    text-decoration-color: transparent;
+  }
+
+  &:is([data-emoji], [target='_blank'])::after {
+    content: attr(data-emoji) / '';
+    display: inline-block;
+    margin-left: var(--spacing-3xs);
+    opacity: 0;
+    transform-origin: var(--transform-origin-wiggle);
+  }
+
+  &[target='_blank']:not([data-emoji])::after {
+    content: '\2197\FE0E' / ' (opens in a new tab)';
+    font-size: var(--font-size-sup);
+    line-height: var(--line-height-tight);
+    vertical-align: super;
+  }
+
+  &:is([data-emoji], [target='_blank'])[aria-current]::after {
+    opacity: 1;
+  }
+
+  &:is([data-emoji], [target='_blank']):focus-visible::after {
+    animation: var(--animation-wiggle);
+    opacity: 1;
+  }
+}
+
+button {
+  background: none;
+  border: var(--border-width-s) solid var(--color-text-light);
+  border-radius: var(--border-radius-s);
+  color: var(--color-text-light);
+  cursor: pointer;
+  font: inherit;
+  padding: var(--spacing-3xs) var(--spacing-xs);
+  transition: all var(--transition-timing);
+
+  &:where(:hover, :focus-visible) {
+    background: var(--color-background-inverse);
+    color: var(--color-background);
+  }
+}
+
+code {
+  font-family: var(--font-family-mono);
+}
+
+pre {
+  background:
+    linear-gradient(
+      var(--color-background-light),
+      var(--color-background-light)
+    ),
+    var(--color-background);
+  border-radius: var(--border-radius-m);
+  line-height: var(--line-height-code);
+  overflow-x: auto;
+  padding: var(--spacing-s);
+}
+
+blockquote {
+  border-inline-start: var(--border-width-l) solid var(--color-text-decoration);
+  font-style: italic;
+  margin-inline: 0;
+  padding-inline-start: var(--spacing-s);
+
+  > :first-child::before {
+    content: open-quote;
+  }
+
+  > :last-child::after {
+    content: close-quote;
+  }
+}

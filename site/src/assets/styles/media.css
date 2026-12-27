@@ -1,0 +1,16 @@
+@media (hover: hover) and (pointer: fine) {
+  a:is([data-emoji], [target='_blank']):hover::after {
+    animation: var(--animation-wiggle);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+
+  a:is([data-emoji], [target='_blank'])::after {
+    animation: none !important;
+  }
+}

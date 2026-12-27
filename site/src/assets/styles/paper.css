@@ -1,0 +1,20 @@
+:where(.paper) {
+  background: var(--color-background);
+  border: var(--border-width-l) solid;
+  border-radius: var(--border-radius-m);
+  margin-bottom: var(--shadow-offset);
+  margin-right: var(--shadow-offset);
+  padding: 0 var(--spacing-m);
+  position: relative;
+
+  &::after {
+    background: var(--pattern-stripes);
+    border-radius: inherit;
+    color: var(--color-text-light);
+    content: '';
+    inset: calc(-1 * var(--border-width-l));
+    position: absolute;
+    translate: var(--shadow-offset) var(--shadow-offset);
+    z-index: var(--z-index-behind);
+  }
+}

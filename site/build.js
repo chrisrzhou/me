@@ -150,5 +150,6 @@ function datedPrefix(page) {
       cause: `${page.file}: date is undefined`,
     });
   }
+
   return page.data.date;
 }

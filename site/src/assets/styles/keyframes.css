@@ -1,0 +1,18 @@
+@keyframes wiggle {
+  0%,
+  60%,
+  100% {
+    rotate: 0;
+  }
+  10%,
+  30% {
+    rotate: 14deg;
+  }
+  20%,
+  40% {
+    rotate: -8deg;
+  }
+  50% {
+    rotate: 10deg;
+  }
+}
