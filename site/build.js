@@ -18,6 +18,7 @@ const start = performance.now();
 
 const assetsDir = new URL('./src/assets/', import.meta.url);
 const routesFile = new URL('./src/routes.js', import.meta.url);
+const stylesDir = new URL('./src/styles/', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
 const buildDir = new URL('./build/', import.meta.url);
 
@@ -63,6 +64,7 @@ for (const { path, tree } of pages) {
 
 await copyLitComponents(buildDir, { dev });
 await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
+await cp(stylesDir, new URL('./styles/', buildDir), { recursive: true });
 await cp(routesFile, new URL('./routes.js', buildDir));
 
 const ms = Math.round(performance.now() - start);
@@ -116,7 +118,7 @@ function buildPages(documents) {
             heading: routePage.title,
             title: routePage.path,
           },
-          h('card-list', {
+          h('card-grid', {
             cards: JSON.stringify(
               routePage.pages.map((p) => ({
                 emoji: p.data.emoji ?? routePage.emoji,

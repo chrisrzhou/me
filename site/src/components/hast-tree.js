@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { toDom } from 'hast-util-to-dom';
-import { base } from './styles.js';
+import { base } from '../styles/shared.js';
 
 class HastTree extends LitElement {
   static properties = {

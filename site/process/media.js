@@ -1,7 +1,7 @@
 import { fetchImage } from '../crawl/media.js';
-import { processCardList } from './card-list.js';
+import { processReviewCardGrid } from './card-grid.js';
 
-export const processMedia = processCardList({
+export const processMedia = processReviewCardGrid({
   columns: 5,
   fetchImage,
 });

@@ -10,7 +10,6 @@
   &::after {
     background: var(--pattern-stripes);
     border-radius: inherit;
-    color: var(--color-text-light);
     content: '';
     inset: calc(-1 * var(--border-width-l));
     position: absolute;

@@ -1,10 +1,9 @@
 import { styleText } from 'node:util';
-import { toHtml } from 'hast-util-to-html';
 import { h } from 'hastscript';
 import { eq, partition, propEq } from '../fp.js';
 import { findNode, toText } from './node.js';
 
-export const processCardList =
+export const processReviewCardGrid =
   ({ columns, fetchImage }) =>
   async (tree) => {
     const children = await Promise.all(
@@ -20,7 +19,7 @@ export const processCardList =
         }
         const items = node.children.filter(propEq('tagName', 'li'));
 
-        return h('card-list', {
+        return h('card-grid', {
           cards: JSON.stringify(
             await Promise.all(items.map(toCard(fetchImage))),
           ),
@@ -61,8 +60,10 @@ const toCard = (fetchImage) => async (item) => {
       ? {
           title: 'Review',
           heading: `Review for "${title}"`,
-          details: toHtml(review.children).trim(),
-          format: 'html',
+          contents: {
+            type: 'root',
+            children: review.children,
+          },
         }
       : undefined,
     title,

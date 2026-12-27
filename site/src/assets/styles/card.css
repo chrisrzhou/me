@@ -1,0 +1,92 @@
+.card-grid {
+  --column-min: var(--width-card-m);
+  display: grid;
+  gap: var(--spacing-s);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        var(--column-min),
+        (100% - (var(--columns) - 1) * var(--spacing-s)) / var(--columns)
+      ),
+      1fr
+    )
+  );
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &[data-card-mode='review'] {
+    --column-min: var(--width-card-s);
+  }
+}
+
+.card {
+  &:is(:hover, :focus-within) {
+    .card-thumbnail {
+      filter: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card-caption {
+        opacity: 1;
+      }
+    }
+  }
+
+  .card-frame {
+    margin-inline: calc(-1 * var(--spacing-m));
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-thumbnail {
+    aspect-ratio: var(--aspect-ratio-thumbnail);
+    background: var(--pattern-stripes);
+    display: block;
+    filter: var(--filter-image-muted);
+    object-fit: cover;
+    overflow: hidden;
+    transition: filter var(--transition-timing);
+    width: 100%;
+  }
+
+  .card-caption {
+    background: var(--color-background-inverse);
+    bottom: 0;
+    color: var(--color-background);
+    display: grid;
+    gap: var(--spacing-3xs);
+    inset-inline: 0;
+    padding: var(--spacing-3xs);
+    position: absolute;
+
+    .card-title {
+      font-size: var(--font-size-s);
+      margin: 0;
+    }
+
+    a,
+    a:is(:hover, :focus-visible) {
+      background: none;
+      color: inherit;
+    }
+
+    a:is(:hover, :focus-visible) {
+      text-decoration-color: currentColor;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      opacity: 0;
+      transition: opacity var(--transition-timing);
+    }
+  }
+
+  .card-meta {
+    align-items: center;
+    display: flex;
+    font-size: var(--font-size-s);
+    gap: 0 var(--spacing-2xs);
+    justify-content: space-between;
+  }
+}
