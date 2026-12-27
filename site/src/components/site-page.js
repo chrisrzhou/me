@@ -1,83 +1,58 @@
-import { LitElement, css, html, nothing } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { home, navRoutes, resolveAriaCurrent } from '../routes.js';
-import { base, hoverEmoji, paper } from './styles.js';
+import { resolveAriaCurrent, routes } from '../routes.js';
+import { base } from '../styles/shared.js';
+
+const [homeRoute, ...navRoutes] = routes;
 
 class SitePage extends LitElement {
   static properties = {
-    contentType: { type: String, reflect: true, attribute: 'content-type' },
     heading: { type: String },
+    mode: { type: String },
   };
 
-  static styles = [
-    base,
-    hoverEmoji,
-    css`
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        flex-wrap: wrap;
-        font-weight: bold;
-        gap: var(--spacing-s);
-
-        a {
-          text-decoration: none;
-          white-space: nowrap;
-        }
-
-        ul {
-          display: flex;
-          gap: var(--spacing-s);
-          list-style: none;
-          margin: 0;
-          padding: 0;
-        }
-      }
-
-      :host([content-type='content']) main {
-        margin-top: var(--spacing-m);
-        ${paper}
-      }
-    `,
-  ];
+  static styles = [base];
 
   constructor() {
     super();
-    this.contentType = 'default';
+    this.mode = 'default';
   }
 
   render() {
     return html`
-      <header>
-        <nav>
-          <a
-            href="/"
-            aria-current=${ifDefined(resolveAriaCurrent('/'))}
-            data-emoji=${home.emoji}
-            >${home.title}</a
-          >
-          <ul>
-            ${navRoutes.map(
-              (route) =>
-                html`<li>
-                  <a
-                    href="/${route.path}/"
-                    aria-current=${ifDefined(
-                      resolveAriaCurrent(`/${route.path}/`),
-                    )}
-                    data-emoji=${route.emoji}
-                    >${route.title}</a
-                  >
-                </li>`,
-            )}
-          </ul>
-        </nav>
-      </header>
-      <main>
-        ${this.heading ? html`<h1>${this.heading}</h1>` : nothing}
-        <slot></slot>
-      </main>
+      <div class="page">
+        <header>
+          <nav>
+            <a
+              aria-current=${ifDefined(resolveAriaCurrent('/'))}
+              data-emoji=${homeRoute.emoji}
+              href="/"
+              >${homeRoute.title}</a
+            >
+            <ul>
+              ${navRoutes.map(
+                (route) =>
+                  html`<li>
+                    <a
+                      aria-current=${ifDefined(
+                        resolveAriaCurrent(`/${route.path}/`),
+                      )}
+                      data-emoji=${route.emoji}
+                      href="/${route.path}/"
+                      >${route.title}</a
+                    >
+                  </li>`,
+              )}
+            </ul>
+          </nav>
+        </header>
+        <main>
+          ${this.heading ? html`<h1>${this.heading}</h1>` : nothing}
+          <div class=${ifDefined(this.mode)}>
+            <slot></slot>
+          </div>
+        </main>
+      </div>
     `;
   }
 }

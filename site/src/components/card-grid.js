@@ -92,7 +92,7 @@ function renderCardHeading({ emoji, href, target, title }) {
   `;
 }
 
-function renderCardMeta({ hint, info, title }) {
+function renderCardMeta({ hint, info }) {
   if (!hint && !info) {
     return nothing;
   }

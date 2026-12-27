@@ -26,4 +26,4 @@ I am a **Senior Engineering Manager** at **Workday** leading a small team buildi
 - understanding that _understanding itself_ matters, for effective evolution of the software ecosystem.
 - focusing on managing software entropy
 
-Here's my [**resume**](./resume) for more information.
+Here's my [**resume**](./folio/resume) for more information.

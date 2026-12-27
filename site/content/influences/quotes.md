@@ -1,7 +1,7 @@
 ---
 title: Quotes
 emoji: 💬
-contentType: writing
+mode: paper
 ---
 
 # Quotes

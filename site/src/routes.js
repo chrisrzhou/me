@@ -1,38 +1,33 @@
-export const home = { emoji: '👋', title: '@chrisrzhou' };
-
 export const routes = [
   {
-    dated: true,
+    dated: false,
+    emoji: '👋',
+    mode: 'default',
+    path: '',
+    title: '@chrisrzhou',
+  },
+  {
+    dated: false,
     emoji: '🎨',
-    nav: true,
+    mode: 'default',
     path: 'folio',
     title: 'Folio',
   },
   {
-    contentType: 'writing',
     dated: true,
     emoji: '✍️',
-    nav: true,
+    mode: 'paper',
     path: 'journal',
     title: 'Journal',
   },
   {
     dated: false,
     emoji: '🌱',
-    nav: true,
+    mode: 'default',
     path: 'influences',
     title: 'Influences',
   },
-  {
-    dated: false,
-    emoji: '📄',
-    nav: false,
-    path: 'resume',
-    title: 'Resume',
-  },
 ];
-
-export const navRoutes = routes.filter((route) => route.nav);
 
 export function resolveAriaCurrent(href, pathname = location.pathname) {
   if (pathname === href) {

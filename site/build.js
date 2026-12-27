@@ -50,7 +50,6 @@ const documents = {
       }),
     ),
   ],
-  resume: [],
 };
 
 const pages = buildPages(documents);
@@ -77,7 +76,8 @@ function resolveContent(path) {
 }
 
 function buildPages(documents) {
-  const routePages = routes.map((route) => ({
+  const [homeRoute, ...collectionRoutes] = routes;
+  const routePages = collectionRoutes.map((route) => ({
     ...route,
     url: `/${route.path}/`,
     pages: documents[route.path].map((page) => {
@@ -93,8 +93,8 @@ function buildPages(documents) {
       path: 'index.html',
       tree: documentTree(
         {
+          heading: "Hello, I'm Chris Zhou",
           title: 'hello',
-          description: "Chris Zhou's space on our web",
         },
         documents.home.tree,
       ),
@@ -114,7 +114,7 @@ function buildPages(documents) {
         path: `${routePage.path}/index.html`,
         tree: documentTree(
           {
-            contentType: 'list',
+            mode: 'collection',
             heading: routePage.title,
             title: routePage.path,
           },
@@ -135,7 +135,8 @@ function buildPages(documents) {
         path: `${routePage.path}/${p.slug}/index.html`,
         tree: documentTree(
           {
-            contentType: p.data.contentType ?? routePage.contentType,
+            mode: p.data.mode ?? routePage.mode,
+            heading: p.data.title,
             title: `${routePage.path}/${p.slug}`,
             description: p.data.description,
           },

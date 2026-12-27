@@ -4,7 +4,7 @@ import { h } from 'hastscript';
 import { parseMarkdown } from './markdown.js';
 
 export function documentTree(
-  { description, heading, title, contentType },
+  { description, heading, title, mode },
   ...children
 ) {
   return h(null, [
@@ -36,25 +36,25 @@ export function documentTree(
         }),
         h('link', { rel: 'stylesheet', href: '/assets/styles/site.css' }),
       ]),
-      h(
-        'body',
-        h('site-page', { 'content-type': contentType, heading }, children),
-      ),
+      h('body', h('site-page', { mode, heading }, children)),
     ]),
   ]);
 }
 
-export async function loadDocuments(dir) {
+export async function loadDocuments(dir, options) {
   const files = await readdir(dir, { recursive: true }).catch((error) => {
     if (error.code === 'ENOENT') {
       return [];
     }
     throw error;
   });
+
   const documents = await Promise.all(
     files
       .filter((file) => file.endsWith('.md'))
-      .map((file) => loadDocument(new URL(file, dir), { path: file })),
+      .map((file) =>
+        loadDocument(new URL(file, dir), { ...options, path: file }),
+      ),
   );
 
   return documents.sort((a, b) =>
@@ -62,8 +62,10 @@ export async function loadDocuments(dir) {
   );
 }
 
-export async function loadDocument(file, { path } = {}) {
-  const { data, tree } = parseMarkdown(await readFile(file, 'utf8'));
+export async function loadDocument(file, { path, stripH1 = true } = {}) {
+  const { data, tree } = parseMarkdown(await readFile(file, 'utf8'), {
+    stripH1,
+  });
   const date = data.date === undefined ? undefined : parseDate(data.date, file);
 
   return {
