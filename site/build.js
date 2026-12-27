@@ -77,7 +77,7 @@ const buildPages = (documents) => {
             heading: routePage.title,
             title: routePage.path,
           },
-          h('card-grid', {
+          h('site-card-grid', {
             cards: JSON.stringify(
               routePage.pages.map((p) => ({
                 emoji: p.data.emoji ?? routePage.emoji,

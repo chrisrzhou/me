@@ -2,10 +2,10 @@ import { LitElement, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { base } from '../styles/shared.js';
-import './hast-tree.js';
+import './site-hast.js';
 import './site-modal.js';
 
-class CardGrid extends LitElement {
+class SiteCardGrid extends LitElement {
   static properties = {
     cards: { type: Array },
     columns: { type: Number },
@@ -101,7 +101,7 @@ const renderCardMeta = ({ hint, info }) => {
               <button slot="modal-trigger" data-variant="text" type="button">
                 ${info.title}
               </button>
-              <hast-tree .tree=${info.contents}></hast-tree>
+              <site-hast .tree=${info.contents}></site-hast>
             </site-modal>`
           : nothing
       }
@@ -109,4 +109,4 @@ const renderCardMeta = ({ hint, info }) => {
   `;
 };
 
-customElements.define('card-grid', CardGrid);
+customElements.define('site-card-grid', SiteCardGrid);

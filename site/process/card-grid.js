@@ -19,7 +19,7 @@ export const processReviewCardGrid =
         }
         const items = node.children.filter(propEq('tagName', 'li'));
 
-        return h('card-grid', {
+        return h('site-card-grid', {
           cards: JSON.stringify(
             await Promise.all(items.map(toCard(fetchImage))),
           ),

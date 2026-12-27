@@ -2,7 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { toDom } from 'hast-util-to-dom';
 import { base } from '../styles/shared.js';
 
-class HastTree extends LitElement {
+class SiteHast extends LitElement {
   static properties = {
     tree: { attribute: false },
   };
@@ -19,4 +19,4 @@ class HastTree extends LitElement {
   }
 }
 
-customElements.define('hast-tree', HastTree);
+customElements.define('site-hast', SiteHast);
