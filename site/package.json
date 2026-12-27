@@ -15,6 +15,8 @@
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
+    "hast-util-sanitize": "^5.0.2",
+    "hast-util-to-dom": "^4.1.0",
     "hast-util-to-html": "^9.0.7",
     "hastscript": "^9.0.3",
     "lit": "^3.3.3",

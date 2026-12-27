@@ -1,3 +1,4 @@
+import { sanitize } from 'hast-util-sanitize';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { frontmatterFromMarkdown } from 'mdast-util-frontmatter';
 import { toHast } from 'mdast-util-to-hast';
@@ -14,6 +15,6 @@ export function parseMarkdown(content) {
 
   return {
     data,
-    tree: toHast(mdast),
+    tree: sanitize(toHast(mdast)),
   };
 }
