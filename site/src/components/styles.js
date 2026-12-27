@@ -1,46 +1,36 @@
 import { css } from 'lit';
+import siteStyles from '/assets/site.css' with { type: 'css' };
 
-export const base = css`
-  :host {
-    display: block;
-    isolation: isolate;
-  }
-
-  /* Keep in sync with the a rule in src/assets/site.css. */
-  a {
-    color: var(--color-link);
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-    transition: all 0.3s ease;
-
-    &:hover,
-    &:focus-visible,
-    &[aria-current] {
-      background: var(--color-link);
-      border-radius: var(--border-radius-s);
-      box-decoration-break: clone;
-      color: var(--color-background);
-      text-decoration-color: transparent;
-    }
-  }
-`;
+export const base = siteStyles;
 
 export const hoverEmoji = css`
-  a[data-emoji]::after {
+  a:is([data-emoji], [target='_blank'])::after {
     content: attr(data-emoji) / '';
     display: inline-block;
-    margin-left: 0.25em;
+    margin-left: var(--spacing-3xs);
     opacity: 0;
-    transform-origin: 70% 70%;
+    transform-origin: var(--transform-origin-wiggle);
   }
 
-  a[data-emoji]:is(:focus-visible, [aria-current])::after {
-    animation: wiggle 2s ease-in-out infinite;
+  a[target='_blank']:not([data-emoji])::after {
+    content: '\\2197\\FE0E' / ' (opens in a new tab)';
+    font-size: var(--font-size-sup);
+    line-height: var(--line-height-tight);
+    vertical-align: super;
+  }
+
+  a:is([data-emoji], [target='_blank'])[aria-current]::after {
+    opacity: 1;
+  }
+
+  a:is([data-emoji], [target='_blank']):focus-visible::after {
+    animation: var(--animation-wiggle);
     opacity: 1;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    a[data-emoji]:hover::after {
-      animation: wiggle 2s ease-in-out infinite;
+    a:is([data-emoji], [target='_blank']):hover::after {
+      animation: var(--animation-wiggle);
       opacity: 1;
     }
   }
@@ -49,7 +39,7 @@ export const hoverEmoji = css`
     0%,
     60%,
     100% {
-      rotate: 0deg;
+      rotate: 0;
     }
     10%,
     30% {
@@ -65,7 +55,7 @@ export const hoverEmoji = css`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    a[data-emoji]::after {
+    a:is([data-emoji], [target='_blank'])::after {
       animation: none !important;
     }
   }
@@ -88,6 +78,6 @@ export const paper = css`
     inset: calc(-1 * var(--border-width-l));
     position: absolute;
     translate: var(--shadow-offset) var(--shadow-offset);
-    z-index: -1;
+    z-index: var(--z-index-behind);
   }
 `;

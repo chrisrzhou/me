@@ -1,64 +1,108 @@
 :root {
   color-scheme: light dark;
-  --border-radius-s: 2px;
-  --border-radius-m: 6px;
+  --animation-wiggle: wiggle 2s ease-in-out infinite;
+  --aspect-ratio-poster: 2 / 3;
+  --background-grid:
+    linear-gradient(
+        color-mix(in srgb, currentColor 3.5%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2.5rem 2.5rem,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, currentColor 3.5%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2.5rem 2.5rem,
+    linear-gradient(
+        color-mix(in srgb, currentColor 1.5%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 0.5rem 0.5rem,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, currentColor 1.5%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 0.5rem 0.5rem,
+    var(--color-background);
+  --border-radius-s: 0.125rem;
+  --border-radius-m: 0.375rem;
+  --border-width-s: 0.125rem;
   --border-width-l: 0.25rem;
   --color-background: light-dark(#fdfdfc, #161616);
-  --color-background-secondary: color-mix(
+  --color-background-backdrop: color-mix(
     in srgb,
-    currentColor 6%,
+    var(--color-background) 90%,
     transparent
   );
-  --color-link: var(--color-text-light);
+  --color-background-inverse: var(--color-text-light);
+  --color-background-light: color-mix(in srgb, currentColor 6%, transparent);
   --color-text-body: light-dark(#1f2328, #e6e6e3);
+  --color-text-decoration: color-mix(in srgb, currentColor 40%, transparent);
   --color-text-light: light-dark(#6b7280, #9ca3af);
-  --font-size-s: 0.875rem;
-  --font-size-m: 1.0625rem;
-  --font-size-l: 1.5rem;
-  --grid-line-major: color-mix(in srgb, currentColor 3.5%, transparent);
-  --grid-line-minor: color-mix(in srgb, currentColor 1.5%, transparent);
-  --grid-size-major: 2.5rem;
-  --grid-size-minor: 0.5rem;
+  --filter-image-muted: grayscale(1);
+  --font-family: 'EB Garamond', Georgia, serif;
+  --font-family-mono: 'Courier Prime', ui-monospace, monospace;
+  --font-size-s: 1rem;
+  --font-size-m: 1.2rem;
+  --font-size-sup: 0.6em;
+  --font-weight-bold: 700;
+  --font-weight-normal: 400;
+  --line-height-body: 1.65;
+  --line-height-code: 1.4;
+  --line-height-tight: 1;
   --pattern-stripes: repeating-linear-gradient(
     -45deg,
-    currentColor 0 2px,
-    transparent 0 5px
+    currentColor 0 0.125rem,
+    transparent 0 0.3125rem
   );
+  --scale-hover: 1.2;
   --shadow-offset: 0.5em;
+  --spacing-3xs: 0.25em;
+  --spacing-2xs: 0.5em;
+  --spacing-xs: 0.75em;
   --spacing-s: 1rem;
   --spacing-m: 1.5em;
+  --transform-origin-wiggle: 70% 70%;
+  --transition-timing: 0.3s ease;
+  --width-card-s: 8rem;
+  --width-card-m: 11rem;
+  --width-dialog: 36rem;
+  --width-page: 64rem;
+  --z-index-behind: -1;
+  --z-index-sticky: 1;
+}
+
+:host {
+  display: block;
+  isolation: isolate;
 }
 
 body {
-  background:
-    linear-gradient(var(--grid-line-major) 1px, transparent 1px) 0 0 /
-      var(--grid-size-major) var(--grid-size-major),
-    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px) 0 0 /
-      var(--grid-size-major) var(--grid-size-major),
-    linear-gradient(var(--grid-line-minor) 1px, transparent 1px) 0 0 /
-      var(--grid-size-minor) var(--grid-size-minor),
-    linear-gradient(90deg, var(--grid-line-minor) 1px, transparent 1px) 0 0 /
-      var(--grid-size-minor) var(--grid-size-minor),
-    var(--color-background);
+  background: var(--background-grid);
+  background-attachment: fixed;
   color: var(--color-text-body);
-  font:
-    var(--font-size-m)/1.65 system-ui,
-    sans-serif;
+  font-family: var(--font-family);
+  font-size: var(--font-size-m);
+  font-size-adjust: from-font;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-body);
   margin: 0 auto;
-  max-width: 50rem;
+  max-width: var(--width-page);
   padding: var(--spacing-s);
 }
 
-/* Keep in sync with src/components/styles.js */
 a {
-  color: var(--color-link);
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: all 0.3s ease;
+  color: var(--color-text-light);
+  font-weight: var(--font-weight-bold);
+  text-decoration-color: var(--color-text-decoration);
+  transition: all var(--transition-timing);
 
   &:hover,
   &:focus-visible,
   &[aria-current] {
-    background: var(--color-link);
+    background: var(--color-background-inverse);
     border-radius: var(--border-radius-s);
     box-decoration-break: clone;
     color: var(--color-background);
@@ -66,18 +110,54 @@ a {
   }
 }
 
+button {
+  background: none;
+  border: var(--border-width-s) solid var(--color-text-light);
+  border-radius: var(--border-radius-s);
+  color: var(--color-text-light);
+  cursor: pointer;
+  font: inherit;
+  padding: var(--spacing-3xs) var(--spacing-xs);
+  transition: all var(--transition-timing);
+
+  &:where(:hover, :focus-visible) {
+    background: var(--color-background-inverse);
+    color: var(--color-background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+code {
+  font-family: var(--font-family-mono);
+}
+
 pre {
   background:
     linear-gradient(
-      var(--color-background-secondary),
-      var(--color-background-secondary)
+      var(--color-background-light),
+      var(--color-background-light)
     ),
     var(--color-background);
   border-radius: var(--border-radius-m);
+  line-height: var(--line-height-code);
   overflow-x: auto;
   padding: var(--spacing-s);
 }
 
-img {
-  max-width: 100%;
+blockquote {
+  border-inline-start: var(--border-width-l) solid var(--color-text-decoration);
+  font-style: italic;
+  margin-inline: 0;
+  padding-inline-start: var(--spacing-s);
+
+  > :first-child::before {
+    content: open-quote;
+  }
+
+  > :last-child::after {
+    content: close-quote;
+  }
 }
