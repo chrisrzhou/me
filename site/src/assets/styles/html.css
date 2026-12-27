@@ -74,6 +74,22 @@ button {
     background: var(--color-background-inverse);
     color: var(--color-background);
   }
+
+  &[data-variant='text'] {
+    border: 0;
+    color: inherit;
+    font-weight: var(--font-weight-bold);
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--color-text-decoration);
+    transition: text-decoration-color var(--transition-timing);
+
+    &:where(:hover, :focus-visible) {
+      background: none;
+      color: inherit;
+      text-decoration-color: currentColor;
+    }
+  }
 }
 
 code {
@@ -111,4 +127,16 @@ blockquote {
 time {
   color: var(--color-text-light);
   font-size: var(--font-size-s);
+}
+
+dialog {
+  background: none;
+  border: 0;
+  overflow-y: visible;
+  padding: 0;
+  width: min(var(--width-dialog), 100% - 2 * var(--spacing-s));
+
+  &::backdrop {
+    background: var(--color-background-backdrop);
+  }
 }

@@ -57,7 +57,6 @@
     var(--color-text-light) 0 0.125rem,
     transparent 0 0.3125rem
   );
-  --scale-hover: 1.2;
   --shadow-offset: 0.5em;
   --spacing-3xs: 0.25em;
   --spacing-2xs: 0.5em;

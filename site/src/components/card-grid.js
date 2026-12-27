@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { base } from '../styles/shared.js';
+import './hast-tree.js';
 import './site-modal.js';
 
 class CardGrid extends LitElement {
@@ -102,12 +103,12 @@ function renderCardMeta({ hint, info }) {
       <span title=${ifDefined(hint?.title)}>${hint?.text}</span>
       ${
         info
-          ? html`<site-modal
-              .title=${info.heading}
-              .content=${info.contents}
-              .icon=${info.icon}
-              .label=${info.title}
-            ></site-modal>`
+          ? html`<site-modal .title=${info.heading}>
+              <button slot="modal-trigger" data-variant="text" type="button">
+                ${info.title}
+              </button>
+              <hast-tree .tree=${info.contents}></hast-tree>
+            </site-modal>`
           : nothing
       }
     </div>

@@ -1,8 +1,20 @@
 .page {
   header {
+    background: var(--background-grid);
+    background-attachment: fixed;
+    margin-top: calc(-1 * var(--spacing-s));
+    padding-top: var(--spacing-s);
     position: sticky;
     top: 0;
     z-index: var(--z-index-sticky);
+
+    &::after {
+      background: var(--pattern-stripes);
+      content: '';
+      display: block;
+      height: var(--border-width-l);
+      margin-top: var(--spacing-s);
+    }
 
     nav {
       display: flex;

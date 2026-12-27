@@ -1,0 +1,19 @@
+.modal {
+  .paper {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2 * var(--spacing-s) - var(--shadow-offset));
+    padding-bottom: var(--spacing-m);
+  }
+
+  .modal-contents {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
