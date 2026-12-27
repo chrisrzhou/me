@@ -1,17 +1,15 @@
-import { LitElement, html, nothing } from 'lit';
+import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { resolveAriaCurrent, routes } from '../routes.js';
-import { base } from '../styles/shared.js';
+import { SiteElement } from './site-element.js';
 
 const [homeRoute, ...navRoutes] = routes;
 
-class SitePage extends LitElement {
+class SitePage extends SiteElement {
   static properties = {
     heading: { type: String },
     mode: { type: String },
   };
-
-  static styles = [base];
 
   constructor() {
     super();

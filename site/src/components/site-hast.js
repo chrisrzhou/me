@@ -1,13 +1,11 @@
-import { LitElement, html, nothing } from 'lit';
+import { html, nothing } from 'lit';
 import { toDom } from 'hast-util-to-dom';
-import { base } from '../styles/shared.js';
+import { SiteElement } from './site-element.js';
 
-class SiteHast extends LitElement {
+class SiteHast extends SiteElement {
   static properties = {
     tree: { attribute: false },
   };
-
-  static styles = [base];
 
   constructor() {
     super();

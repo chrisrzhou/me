@@ -1,12 +1,10 @@
-import { LitElement, html } from 'lit';
-import { base } from '../styles/shared.js';
+import { html } from 'lit';
+import { SiteElement } from './site-element.js';
 
-class SiteModal extends LitElement {
+class SiteModal extends SiteElement {
   static properties = {
     title: { attribute: false },
   };
-
-  static styles = [base];
 
   constructor() {
     super();

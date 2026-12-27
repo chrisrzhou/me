@@ -1,18 +1,16 @@
-import { LitElement, html, nothing } from 'lit';
+import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { styleMap } from 'lit/directives/style-map.js';
-import { base } from '../styles/shared.js';
+import { SiteElement } from './site-element.js';
 import './site-hast.js';
 import './site-modal.js';
 
-class SiteCardGrid extends LitElement {
+class SiteCardGrid extends SiteElement {
   static properties = {
     cards: { type: Array },
     columns: { type: Number },
     mode: { type: String },
   };
-
-  static styles = [base];
 
   constructor() {
     super();

@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { styleText } from 'node:util';
 import { h } from 'hastscript';
 import { toHtml } from 'hast-util-to-html';
@@ -18,7 +18,7 @@ const start = performance.now();
 
 const assetsDir = new URL('./src/assets/', import.meta.url);
 const routesFile = new URL('./src/routes.js', import.meta.url);
-const stylesDir = new URL('./src/styles/', import.meta.url);
+const sharedStylesFile = new URL('./src/styles/shared.js', import.meta.url);
 const contentDir = new URL('./content/', import.meta.url);
 const buildDir = new URL('./build/', import.meta.url);
 
@@ -106,6 +106,16 @@ const buildPages = (documents) => {
   ];
 };
 
+const inlineStylesheets = async (source) => {
+  const pattern = /'\/assets\/(styles\/[\w-]+\.css)'/g;
+  const contents = new Map();
+  for (const [literal, path] of source.matchAll(pattern)) {
+    const text = await readFile(new URL(path, assetsDir), 'utf8');
+    contents.set(literal, JSON.stringify(text));
+  }
+  return source.replace(pattern, (literal) => contents.get(literal));
+};
+
 const litComponents = await loadLitComponents();
 
 await rm(buildDir, {
@@ -147,7 +157,11 @@ for (const { path, tree } of pages) {
 
 await copyLitComponents(buildDir, { dev });
 await cp(assetsDir, new URL('./assets/', buildDir), { recursive: true });
-await cp(stylesDir, new URL('./styles/', buildDir), { recursive: true });
+await mkdir(new URL('./styles/', buildDir), { recursive: true });
+await writeFile(
+  new URL('./styles/shared.js', buildDir),
+  await inlineStylesheets(await readFile(sharedStylesFile, 'utf8')),
+);
 await cp(routesFile, new URL('./routes.js', buildDir));
 
 const ms = Math.round(performance.now() - start);
