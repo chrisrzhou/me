@@ -1,11 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { fromMarkdown } from 'mdast-util-from-markdown';
-import { frontmatterFromMarkdown } from 'mdast-util-frontmatter';
-import { toHast } from 'mdast-util-to-hast';
-import { frontmatter } from 'micromark-extension-frontmatter';
-import { parse as parseYaml } from 'yaml';
 import { h } from 'hastscript';
+import { parseMarkdown } from './markdown.js';
 
 export function documentTree(
   { description, heading, title, contentType },
@@ -25,6 +21,19 @@ export function documentTree(
           name: 'description',
           content: description,
         }),
+        h('link', {
+          rel: 'preconnect',
+          href: 'https://fonts.googleapis.com',
+        }),
+        h('link', {
+          rel: 'preconnect',
+          href: 'https://fonts.gstatic.com',
+          crossorigin: '',
+        }),
+        h('link', {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;0,800;1,400;1,700;1,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap',
+        }),
         h('link', { rel: 'stylesheet', href: '/assets/site.css' }),
       ]),
       h(
@@ -35,42 +44,34 @@ export function documentTree(
   ]);
 }
 
-export async function loadDocuments(contentDir, { routes = [] } = {}) {
-  const files = await readdir(contentDir, { recursive: true });
-  const contentFiles = files.filter(
-    (f) => f.endsWith('.md') && f.includes('/'),
+export async function loadDocuments(dir) {
+  const files = await readdir(dir, { recursive: true }).catch((error) => {
+    if (error.code === 'ENOENT') {
+      return [];
+    }
+    throw error;
+  });
+  const documents = await Promise.all(
+    files
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => loadDocument(new URL(file, dir), { path: file })),
   );
 
-  const documents = [];
-  for (const file of contentFiles) {
-    const [parentPath, ...rest] = file.split('/');
-    const path = rest.join('/').replace(/\.md$/, '');
-    const dated = Boolean(routes.find((r) => r.path === parentPath)?.dated);
-    documents.push(
-      await loadDocument(new URL(file, contentDir), {
-        dated,
-        parentPath,
-        path,
-      }),
-    );
-  }
   return documents.sort((a, b) =>
     (b.data.date ?? '').localeCompare(a.data.date ?? ''),
   );
 }
 
-export async function readMarkdownFile(file) {
-  return parseMarkdown(await readFile(file, 'utf8'));
-}
+export async function loadDocument(file, { path } = {}) {
+  const { data, tree } = parseMarkdown(await readFile(file, 'utf8'));
+  const date = data.date === undefined ? undefined : parseDate(data.date, file);
 
-async function loadDocument(file, { dated, parentPath, path }) {
-  const { data, tree } = await readMarkdownFile(file);
-  const date =
-    dated || data.date !== undefined ? parseDate(data.date, file) : undefined;
   return {
     data: { ...data, date },
-    parentPath,
-    slug: dated ? `${date}-${slugify(path)}` : slugify(path),
+    file: fileURLToPath(file),
+    slug: slugify(
+      (path ?? file.pathname.split('/').pop()).replace(/\.md$/, ''),
+    ),
     tree,
   };
 }
@@ -81,20 +82,8 @@ function parseDate(date, file) {
       cause: `${fileURLToPath(file)}: date is ${JSON.stringify(date)}`,
     });
   }
-  return date;
-}
 
-function parseMarkdown(content) {
-  const mdast = fromMarkdown(content, {
-    extensions: [frontmatter(['yaml'])],
-    mdastExtensions: [frontmatterFromMarkdown(['yaml'])],
-  });
-  const yamlNode = mdast.children.find((node) => node.type === 'yaml');
-  const data = yamlNode ? parseYaml(yamlNode.value) : {};
-  return {
-    data,
-    tree: toHast(mdast),
-  };
+  return date;
 }
 
 function slugify(path) {
