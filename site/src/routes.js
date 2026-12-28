@@ -1,5 +1,6 @@
 export const routes = [
   {
+    collection: false,
     dated: false,
     emoji: '👋',
     mode: 'default',
@@ -7,13 +8,23 @@ export const routes = [
     title: '@chrisrzhou',
   },
   {
+    collection: false,
+    dated: false,
+    emoji: '📄',
+    mode: 'paper',
+    path: 'resume',
+    title: 'Resume',
+  },
+  {
+    collection: true,
     dated: false,
     emoji: '🎨',
     mode: 'default',
-    path: 'folio',
-    title: 'Folio',
+    path: 'chronicle',
+    title: 'Chronicle',
   },
   {
+    collection: true,
     dated: true,
     emoji: '✍️',
     mode: 'paper',
@@ -21,11 +32,12 @@ export const routes = [
     title: 'Journal',
   },
   {
+    collection: true,
     dated: false,
     emoji: '🌱',
     mode: 'default',
-    path: 'influences',
-    title: 'Influences',
+    path: 'impressions',
+    title: 'Impressions',
   },
 ];
 

@@ -4,9 +4,9 @@ This is _my_ personal space on _our_ shared **Web**.
 
 In this space, you'll find my
 
-- [**Folio**](./folio) of art, poems, projects
-- [**Journal**](./journal) where I write about my personal world and our shared world
-- [**Influences**](./influences) that my interest or also influence you
+- [**Chronicle**](./chronicle) of my notable art, poems, projects and interests.
+- [**Journal**](./journal) of writings sharing my thoughts on our shared world.
+- [**Impressions**](./impressions) from and of people/quotes/readings/media that I've encountered.
 
 While this space will evolve with the **Web** and technology, it's maintained with minimal tools and simplicity, harmonizing my own understanding and journey with the **Web**, that everything beautiful is grown from simple roots, and maintained by a mindful **Caretaker** understanding the broader ecosystem.
 
@@ -15,7 +15,8 @@ While this space will evolve with the **Web** and technology, it's maintained wi
 - I enjoy landscaping and gardening. **Nature** is my teacher, in all her forms (a bug/rock/weed/tree).
 - I enjoy words, wordplay, deriving meaning even when there is none.
 - I would like to travel to the past instead of the future.
-- I am a technoskeptic. Despite working in the field professionally, I question the price of technological process. What good is speed if it boils down to being just a little faster than the next person?
+- I enjoy reasoning about `a -> b -> c -> d`, and am curious how `? -> … -> x` came to be.
+- I am a technoskeptic. Despite working in the field professionally, I question the price of technological process. What good is speed if it only benefits one being just slightly faster than the other? Did we lose sight of the broader problem and goal?
 
 ## Work
 
@@ -26,4 +27,4 @@ I am a **Senior Engineering Manager** at **Workday** leading a small team buildi
 - understanding that _understanding itself_ matters, for effective evolution of the software ecosystem.
 - focusing on managing software entropy
 
-Here's my [**resume**](./folio/resume) for more information.
+Here's my [**resume**](./resume) for more information.

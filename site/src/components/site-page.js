@@ -3,7 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { resolveAriaCurrent, routes } from '../routes.js';
 import { SiteElement } from './site-element.js';
 
-const [homeRoute, ...navRoutes] = routes;
+const [homeRoute, _resumeRoute, ...navRoutes] = routes;
 
 class SitePage extends SiteElement {
   static properties = {

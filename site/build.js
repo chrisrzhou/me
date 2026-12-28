@@ -35,17 +35,36 @@ const datedPrefix = (page) => {
 };
 
 const buildPages = (documents) => {
-  const [, ...collectionRoutes] = routes;
-  const routePages = collectionRoutes.map((route) => ({
-    ...route,
-    url: `/${route.path}/`,
-    pages: documents[route.path].map((page) => {
-      const slug = route.dated
-        ? `${datedPrefix(page)}-${page.slug}`
-        : page.slug;
-      return { ...page, slug, url: `/${route.path}/${slug}/` };
-    }),
-  }));
+  const [, ...siteRoutes] = routes;
+  const routePages = siteRoutes
+    .filter((route) => route.collection)
+    .map((route) => ({
+      ...route,
+      url: `/${route.path}/`,
+      pages: documents[route.path].map((page) => {
+        const slug = route.dated
+          ? `${datedPrefix(page)}-${page.slug}`
+          : page.slug;
+        return { ...page, slug, url: `/${route.path}/${slug}/` };
+      }),
+    }));
+  const singlePages = siteRoutes
+    .filter((route) => !route.collection)
+    .map((route) => {
+      const page = documents[route.path];
+      return {
+        path: `${route.path}/index.html`,
+        tree: documentTree(
+          {
+            mode: page.data.mode ?? route.mode,
+            heading: page.data.title ?? route.title,
+            title: route.path,
+            description: page.data.description,
+          },
+          page.tree,
+        ),
+      };
+    });
 
   return [
     {
@@ -103,6 +122,7 @@ const buildPages = (documents) => {
         ),
       })),
     ]),
+    ...singlePages,
   ];
 };
 
@@ -125,25 +145,26 @@ await rm(buildDir, {
 
 const documents = {
   home: await loadDocument(resolveContent('readme.md')),
-  folio: await loadDocuments(resolveContent('folio/')),
+  chronicle: await loadDocuments(resolveContent('chronicle/')),
   journal: await loadDocuments(resolveContent('journal/')),
-  influences: [
-    await loadDocument(resolveContent('influences/media.md')).then(
+  impressions: [
+    await loadDocument(resolveContent('impressions/media.md')).then(
       async (media) => ({
         ...media,
         tree: await processMedia(media.tree),
       }),
     ),
-    await loadDocument(resolveContent('influences/people.md')),
-    await loadDocument(resolveContent('influences/projects.md')),
-    await loadDocument(resolveContent('influences/quotes.md')),
-    await loadDocument(resolveContent('influences/readings.md')).then(
+    await loadDocument(resolveContent('impressions/people.md')),
+    await loadDocument(resolveContent('impressions/projects.md')),
+    await loadDocument(resolveContent('impressions/quotes.md')),
+    await loadDocument(resolveContent('impressions/readings.md')).then(
       async (readings) => ({
         ...readings,
         tree: await processReadings(readings.tree),
       }),
     ),
   ],
+  resume: await loadDocument(resolveContent('resume.md')),
 };
 
 const pages = buildPages(documents);
