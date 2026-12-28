@@ -42,10 +42,10 @@
   --color-text-decoration: color-mix(in srgb, currentColor 40%, transparent);
   --color-text-light: light-dark(#6b7280, #9ca3af);
   --filter-image-muted: grayscale(1);
-  --font-family: 'EB Garamond', Georgia, serif;
-  --font-family-mono: 'Courier Prime', ui-monospace, monospace;
-  --font-size-s: 1rem;
-  --font-size-m: 1.2rem;
+  --font-family: system-ui, sans-serif;
+  --font-family-mono: ui-monospace, monospace;
+  --font-size-s: 0.9rem;
+  --font-size-m: 1.1rem;
   --font-size-sup: 0.6em;
   --font-weight-bold: 700;
   --font-weight-normal: 400;
